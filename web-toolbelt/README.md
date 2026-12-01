@@ -24,9 +24,12 @@ Companion repo: `github.com/qfoldit/WEB-TOOLBELT`
 - **Version control** — a portable, content-addressed revision history for experiments, exported/imported as JSON.
 - **Telemetry & tool call log** — live counters and a running log of WebMCP calls.
 
-**End-to-end lifecycle simulator** — `e2e.html` runs on GitHub Pages without a backend. It covers order intake, commercial allocation, simulated escrow, SOS/UAG mission compilation, runtime adapter mapping, player matchmaking, gameplay actions, OpenStructure/CAMEO validation boundaries, Evidence 1.1 packaging, synthetic client acceptance and balanced player reward settlement. The page starts a reference run automatically, shows stage progress, and exports a production-shaped JSON run record. The default target runtime is UEFN/FORTNITE; the browser toolbelt is the simulation harness. A same-origin optional smoke probe can call the existing game page's WebMCP registry and cleans up its temporary marker.
+**End-to-end lifecycle simulator** — `e2e.html` runs on GitHub Pages without a backend. It covers order intake, commercial allocation, simulated escrow, SOS/UAG mission compilation, runtime adapter mapping, player matchmaking, gameplay actions, OpenStructure/CAMEO validation boundaries, legacy Evidence 1.1 compatibility packaging (fixture only), synthetic client acceptance and balanced player reward settlement. The page starts a reference run automatically, shows stage progress, and exports a production-shaped JSON run record. The default target runtime is UEFN/FORTNITE; the browser toolbelt is the simulation harness. A same-origin optional smoke probe can call the existing game page's WebMCP registry and cleans up its temporary marker.
 
 The committed reference output is `data/e2e-reference-run.json`; the contract is defined by `schemas/e2e-run.schema.json`. Every run is explicitly marked as a browser fixture: client/player identities are synthetic, OpenStructure and CAMEO are boundary checks rather than authoritative validator calls, scientific scores remain null, client signatures are absent, and the sandbox ledger never moves real money. `completed_simulation` does not mean production verified.
+
+
+**Contract compatibility note:** the committed browser E2E reference remains on Evidence 1.1 for historical fixture reproducibility. It is not the current producer contract or an authoritative production E2E receipt. New qualified missions use `qfoldit.evidence/1.2` and `qfoldit.validation.completed/1.2`, bound to the exact locked Mission Inception SHA-256.
 
 ## Credits / sources
 
